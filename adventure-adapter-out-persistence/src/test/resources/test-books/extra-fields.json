@@ -1,0 +1,36 @@
+{
+  "title": "Extra Fields",
+  "author": "Someone",
+  "difficulty": "easy",
+  "type": "",
+  "description": "A book carrying its own metadata.",
+  "category": "Fantasy",
+  "tags": [
+    "Test",
+    "Potion"
+  ],
+  "sections": [
+    {
+      "id": 1,
+      "text": "Start",
+      "type": "BEGIN",
+      "illustration": "start.png",
+      "options": [
+        {
+          "description": "Heal and finish",
+          "gotoId": 2,
+          "consequence": {
+            "type": "GAIN_HEALTH",
+            "value": "2",
+            "text": "You drink a potion."
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "text": "The end",
+      "type": "END"
+    }
+  ]
+}

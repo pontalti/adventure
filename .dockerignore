@@ -1,0 +1,15 @@
+# Build outputs and local data never go into the image build
+**/target
+data
+.git
+.idea
+.vscode
+.settings
+.project
+**/.classpath
+**/.project
+**/.settings
+*.iml
+Dockerfile
+docker-compose.yml
+.dockerignore

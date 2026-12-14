@@ -1,0 +1,19 @@
+{
+  "the-prisoner": {
+    "description": "Escape the cell.",
+    "category": "Mystery",
+    "tags": [
+      "Escape",
+      "Puzzle"
+    ]
+  },
+  "extra-fields": {
+    "description": "Overridden by the metadata file.",
+    "category": "Adventure",
+    "tags": []
+  },
+  "unknown-book": {
+    "category": "Nothing"
+  },
+  "null-entry": null
+}

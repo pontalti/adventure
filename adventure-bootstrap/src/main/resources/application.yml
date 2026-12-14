@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: adventure
+  servlet:
+    multipart:
+      # Book files are small; anything bigger is refused with 413
+      max-file-size: 1MB
+      max-request-size: 2MB
+
+server:
+  port: 8080
+
+adventure:
+  books:
+    # file (default): books read from the classpath and the upload directory
+    # s3: books kept in an S3 bucket (RustFS with Docker), seeded from "location" when empty
+    storage: file
+    # JSON book files provided with the application
+    location: classpath:books/*.json
+    # Description, category and tags of the books, kept apart so the book files stay as provided
+    metadata: classpath:book-metadata.json
+    # Uploaded books (one JSON file per book), read back at startup
+    upload-directory: data/books
+    # Only used with storage: s3 (docker-compose sets them)
+    s3:
+      endpoint: http://localhost:9000
+      region: us-east-1
+      access-key: rustfsadmin
+      secret-key: rustfsadmin
+      bucket: adventure-books
+      prefix: books/
+      # copy the provided books into the bucket when it has none yet
+      seed: true
+      # how long to wait for the object store at startup
+      startup-timeout: 60s
+  games:
+    # file (default): one JSON file per game, survives restarts | memory: lost on restart
+    storage: file
+    directory: data/games
+  cors:
+    # Angular dev server
+    allowed-origins: http://localhost:4200
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info

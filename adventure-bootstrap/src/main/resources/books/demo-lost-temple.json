@@ -1,0 +1,121 @@
+{
+  "title": "The Lost Temple",
+  "author": "Adventure Book Demo",
+  "difficulty": "MEDIUM",
+  "sections": [
+    {
+      "id": 1,
+      "text": "After days in the jungle you reach a temple swallowed by vines. Legends say a golden heart rests in its deepest chamber, guarded by more than stone. The main gate stands half open; the walls are thick with creepers.",
+      "type": "BEGIN",
+      "options": [
+        { "description": "Enter through the main gate", "gotoId": 20 },
+        {
+          "description": "Climb the vine-covered wall",
+          "gotoId": 30,
+          "consequence": { "type": "LOSE_HEALTH", "value": 3, "text": "A vine snaps and you scrape your arms against the stone." }
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "text": "A long hall lined with stone warriors. The floor is a pattern of light and dark tiles, and tiny holes dot the walls at chest height.",
+      "type": "NODE",
+      "options": [
+        {
+          "description": "Walk straight across the hall",
+          "gotoId": 40,
+          "consequence": { "type": "LOSE_HEALTH", "value": 6, "text": "Darts hiss from the walls. Two of them find their mark." }
+        },
+        { "description": "Step only on the dark tiles", "gotoId": 50 }
+      ]
+    },
+    {
+      "id": 30,
+      "text": "You reach the roof. A cracked skylight opens onto a dim room below, and a narrow ledge runs along the outer wall.",
+      "type": "NODE",
+      "options": [
+        {
+          "description": "Drop down through the skylight",
+          "gotoId": 50,
+          "consequence": { "type": "LOSE_HEALTH", "value": 2, "text": "You land hard on the stone floor." }
+        },
+        { "description": "Follow the ledge to a side door", "gotoId": 60 }
+      ]
+    },
+    {
+      "id": 40,
+      "text": "Bleeding, you stumble into a quiet corridor. A spring bubbles from the wall, its water glowing a faint blue.",
+      "type": "NODE",
+      "options": [
+        {
+          "description": "Drink from the glowing spring",
+          "gotoId": 60,
+          "consequence": { "type": "GAIN_HEALTH", "value": 4, "text": "The cold water closes your wounds." }
+        },
+        { "description": "Push on toward the inner chamber", "gotoId": 70 }
+      ]
+    },
+    {
+      "id": 50,
+      "text": "A small shrine holds a golden idol. Coiled around its base, a green snake watches you without blinking.",
+      "type": "NODE",
+      "options": [
+        {
+          "description": "Grab the golden idol",
+          "gotoId": 70,
+          "consequence": { "type": "LOSE_HEALTH", "value": 5, "text": "The snake strikes before your fingers close on the idol." }
+        },
+        { "description": "Leave an offering at the shrine", "gotoId": 80 }
+      ]
+    },
+    {
+      "id": 60,
+      "text": "A library of crumbling scrolls. Painted on the wall, a map shows the way to the inner sanctum.",
+      "type": "NODE",
+      "options": [
+        { "description": "Study the map carefully", "gotoId": 80 },
+        { "description": "Take the narrow passage behind the shelves", "gotoId": 70 }
+      ]
+    },
+    {
+      "id": 70,
+      "text": "The floor trembles. Dust pours from the ceiling as the chamber begins to collapse around you.",
+      "type": "NODE",
+      "options": [
+        {
+          "description": "Run for the exit",
+          "gotoId": 900,
+          "consequence": { "type": "LOSE_HEALTH", "value": 4, "text": "Falling stones batter you as you run." }
+        },
+        {
+          "description": "Hide in a stone alcove",
+          "gotoId": 80,
+          "consequence": { "type": "LOSE_HEALTH", "value": 2, "text": "Debris grazes your shoulder, but the alcove holds." }
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "text": "In the sanctum, the golden heart glows on an altar. A spirit rises before it: \"Answer me, or face me.\"",
+      "type": "NODE",
+      "options": [
+        { "description": "Answer the spirit's riddle", "gotoId": 1000 },
+        {
+          "description": "Fight the guardian",
+          "gotoId": 900,
+          "consequence": { "type": "LOSE_HEALTH", "value": 7, "text": "The spirit's touch is colder than death." }
+        }
+      ]
+    },
+    {
+      "id": 900,
+      "text": "You burst out into the daylight as the temple groans behind you. You are alive, but your hands are empty.",
+      "type": "END"
+    },
+    {
+      "id": 1000,
+      "text": "The spirit bows and fades. The golden heart is warm in your hands. The temple's treasure is yours.",
+      "type": "END"
+    }
+  ]
+}

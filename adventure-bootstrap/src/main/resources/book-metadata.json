@@ -1,0 +1,22 @@
+{
+  "crystal-caverns": {
+    "description": "Deep beneath the mountains lies a network of crystal caves filled with ancient magic and dangerous creatures. Your choices will determine whether you emerge as a hero or become another lost soul in the depths.",
+    "category": "Fantasy",
+    "tags": ["Magic", "Underground", "Crystals"]
+  },
+  "pirates-jade-sea": {
+    "description": "Set sail on the treacherous Jade Sea where pirates rule and treasure awaits the bold. Navigate through storms, rival crews, and ancient curses in this swashbuckling adventure.",
+    "category": "Adventure",
+    "tags": ["Pirates", "Ocean", "Treasure"]
+  },
+  "the-prisoner": {
+    "description": "You wake up in a dark cell with no memory of how you got there. Search every corner, trust your wits, and find a way out before it is too late.",
+    "category": "Mystery",
+    "tags": ["Escape", "Prison", "Puzzle"]
+  },
+  "demo-lost-temple": {
+    "description": "A temple swallowed by the jungle hides a golden heart guarded by more than stone. Traps, a sacred spring and an ancient spirit stand between you and the treasure.",
+    "category": "Adventure",
+    "tags": ["Jungle", "Temple", "Treasure"]
+  }
+}

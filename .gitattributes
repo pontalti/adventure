@@ -1,0 +1,13 @@
+# Normalize line endings in the repository; files checked out on Windows may use CRLF.
+* text=auto
+
+# Scripts run on Linux (Maven wrapper, anything inside a container) must keep LF:
+# a CRLF shebang ("#!/bin/sh\r") fails with "not found".
+/mvnw text eol=lf
+*.sh text eol=lf
+
+# Windows scripts keep CRLF
+*.cmd text eol=crlf
+
+# Binary files are never converted
+*.jar binary

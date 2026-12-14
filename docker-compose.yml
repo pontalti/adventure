@@ -1,0 +1,70 @@
+# Backend only: the API with its book storage (RustFS).
+# To run the whole application (with the Angular frontend), use the docker-compose.yml
+# of adventureWeb instead: it builds this same image.
+services:
+  # ---------- book storage ----------
+  rustfs:
+    # S3-compatible object store holding the books (bucket adventure-books)
+    image: rustfs/rustfs:1.0.6
+    container_name: adventure-rustfs
+    restart: unless-stopped
+    ports:
+      - "9000:9000"   # S3 API
+      - "9001:9001"   # web console: http://localhost:9001/rustfs/console/
+    environment:
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-rustfsadmin}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-rustfsadmin}
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+      RUSTFS_CONSOLE_ENABLE: "true"
+    volumes:
+      - rustfs-data:/data
+    networks:
+      - adventure-network
+
+  # ---------- backend ----------
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: adventure:latest
+    container_name: adventure-api
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "8000:8000"
+    depends_on:
+      # Only started first: the API itself waits until RustFS answers
+      # (adventure.books.s3.startup-timeout), so no health check is needed here.
+      - rustfs
+    environment:
+      # Saved games: one JSON file per game (FileGameRepository)
+      ADVENTURE_GAMES_DIRECTORY: /app/data/games
+      # Books in RustFS (S3BookRepository); the provided books are copied on first start
+      ADVENTURE_BOOKS_STORAGE: s3
+      ADVENTURE_BOOKS_S3_ENDPOINT: http://rustfs:9000
+      ADVENTURE_BOOKS_S3_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-rustfsadmin}
+      ADVENTURE_BOOKS_S3_SECRET_KEY: ${RUSTFS_SECRET_KEY:-rustfsadmin}
+      ADVENTURE_BOOKS_S3_BUCKET: adventure-books
+    volumes:
+      # Keep saved games when the container is recreated
+      - adventure-games:/app/data/games
+    healthcheck:
+      # wget comes with busybox in the alpine JRE image; curl does not.
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/actuator/health"]
+      interval: 10s
+      timeout: 3s
+      # Failures during this window do not count: the JVM takes a while.
+      start_period: 40s
+      retries: 10
+    networks:
+      - adventure-network
+
+networks:
+  adventure-network:
+    driver: bridge
+
+volumes:
+  adventure-games:
+  rustfs-data:
